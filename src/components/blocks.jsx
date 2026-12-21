@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, MessageSquare, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, MessageSquare, TrendingUp, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { href, useI18n } from '../i18n/index.jsx';
-import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead } from './ui.jsx';
+import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead, Tilt } from './ui.jsx';
 
 // En-tête sombre des pages intérieures
 export function PageHeader({ eyebrow, title, lead, children }) {
@@ -24,7 +25,7 @@ export function Process() {
   return (
     <section className="bg-mist py-24">
       <Container>
-        <SectionHead eyebrow="Process" title={t.home.processTitle} lead={t.home.processLead} />
+        <SectionHead eyebrow={t.home.processEyebrow} title={t.home.processTitle} lead={t.home.processLead} />
         <ol className="mt-14 grid gap-4 md:grid-cols-5">
           {t.process.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 80} className="relative rounded-2xl border border-line bg-white p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(10,23,48,.35)]">
@@ -110,14 +111,16 @@ function Lightbox({ images, index, setIndex, onClose, title }) {
   );
 }
 
-export function ProjectCard({ p, delay = 0 }) {
+// compact : version courte pour l'accueil (le détail complet reste sur la page Réalisations)
+export function ProjectCard({ p, delay = 0, compact = false }) {
   const { lang, t } = useI18n();
   const c = p[lang];
   const images = [p.image, ...(p.gallery || [])].filter(Boolean);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   return (
-    <Reveal delay={delay} as="article" className="group flex flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-32px_rgba(10,23,48,.45)]">
+    <Tilt max={compact ? 7 : 4} glare className="h-full rounded-[22px]">
+    <Reveal delay={delay} as="article" id={compact ? undefined : p.slug} className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-32px_rgba(10,23,48,.45)]">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
         {images.length
           ? <button type="button" onClick={() => setOpen(true)} className="block h-full w-full cursor-zoom-in" aria-label={`${c.name} — ${t.projects.capture} ${active + 1}/${images.length}`}>
@@ -130,7 +133,7 @@ export function ProjectCard({ p, delay = 0 }) {
         </span>
         {!images.length && <span className="absolute bottom-3 right-4 text-[11px] font-medium text-white/40">{t.projects.noCapture}</span>}
       </div>
-      {images.length > 1 && (
+      {images.length > 1 && !compact && (
         <div className="flex gap-2 border-b border-line bg-mist px-4 py-3">
           {images.map((src, i) => (
             <button key={src} type="button" onClick={() => setActive(i)} aria-label={`${t.projects.capture} ${i + 1}`} aria-pressed={i === active}
@@ -143,7 +146,26 @@ export function ProjectCard({ p, delay = 0 }) {
       {open && <Lightbox images={images} index={active} setIndex={setActive} onClose={() => setOpen(false)} title={c.name} />}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <h3 className="text-xl font-bold tracking-tight text-navy-950">{c.name}</h3>
-        <p className="mt-2 text-sm font-semibold leading-relaxed text-navy-900">{c.description}</p>
+        <p className={`mt-2 text-sm leading-relaxed ${compact ? 'text-ink/70' : 'font-semibold text-navy-900'}`}>{c.description}</p>
+        {c.result && (
+          <p className="mt-4 flex items-start gap-2.5 rounded-xl bg-navy-950 px-4 py-3 text-sm font-semibold text-white">
+            <TrendingUp size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+            <span><span className="text-accent">{t.common.outcome} · </span>{c.result}</span>
+          </p>
+        )}
+        {compact ? (
+          <>
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {p.stack.slice(0, 4).map((s) => <span key={s} className="rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink/70">{s}</span>)}
+              {p.stack.length > 4 && <span className="px-1.5 py-1 text-xs font-medium text-ink/45">+{p.stack.length - 4}</span>}
+            </div>
+            <div className="mt-auto pt-6">
+              <Link to={`${href(lang, 'projects')}#${p.slug}`} className="group/l inline-flex items-center gap-1.5 text-sm font-semibold text-navy-950 transition hover:text-accent-deep">
+                {t.common.details}<ArrowRight size={15} className="transition-transform group-hover/l:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </>
+        ) : (<>
         <p className="mt-4 rounded-xl bg-mist px-4 py-3 text-sm text-ink/80"><span className="font-semibold text-navy-900">{t.common.problem} · </span>{c.problem}</p>
         {c.role && <p className="mt-3 rounded-xl border border-accent-deep/25 bg-accent-soft px-4 py-3 text-sm text-ink/80"><span className="font-semibold text-navy-900">{t.common.role} · </span>{c.role}</p>}
         <ul className="mt-4 space-y-1.5 text-sm text-ink/75">
@@ -159,7 +181,9 @@ export function ProjectCard({ p, delay = 0 }) {
               ? <span className="inline-flex items-center gap-2 text-sm font-medium text-ink/50">{t.common.clientProject}</span>
               : null}
         </div>
+        </>)}
       </div>
     </Reveal>
+    </Tilt>
   );
 }

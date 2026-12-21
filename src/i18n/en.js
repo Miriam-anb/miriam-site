@@ -14,9 +14,11 @@ export default {
     book: 'Book a consultation', contactMe: 'Contact me', downloadCv: 'Download my résumé', learnMore: 'Learn more',
     problem: 'Problem', solution: 'Solution', features: 'Features', benefits: 'Benefits', result: 'Expected result', aiSolution: 'AI solution',
     stack: 'Technologies', demo: 'See the demo', askDemo: 'Request a demo', clientProject: 'Client project', role: 'My role', all: 'All',
-    toComplete: 'To be completed',
+    toComplete: 'To be completed', outcome: 'Result', details: 'See project details',
   },
   home: {
+    workEyebrow: 'Collaboration', processEyebrow: 'Process',
+    testimonialsEyebrow: 'Testimonials', testimonialsTitle: 'What my clients say',
     available: 'Available for new projects',
     eyebrow: 'AI Agent & Automation Developer · Cotonou, Benin',
     title1: 'Transform your business processes with',
@@ -38,7 +40,7 @@ export default {
     workLead: 'Whether you have a clear idea, a project already under way or clients to support, there is a simple way to collaborate.',
     ways: [
       { id: 'projet', title: 'Custom project', text: 'You have an idea or a need: I design the solution and deliver it ready to use — AI agent, automation or web platform.', cta: 'Discuss my project' },
-      { id: 'mission', title: 'Freelance assignment', text: 'I join your ongoing project for a set period, remotely, and fit into your team and tools.', cta: 'Offer an assignment' },
+      { id: 'mission', title: 'Freelance assignment', text: 'I join your ongoing project for a set period, on-site in Benin or remotely, and fit into your team and tools.', cta: 'Offer an assignment' },
       { id: 'agence', title: 'Agency partnership', text: 'I take care of the AI, automation or development work for your agency’s clients.', cta: 'Partner with me' },
       { id: 'suivi', title: 'Support and growth', text: 'Maintenance, fixes and new features after delivery, so your solution stays reliable.', cta: 'Request support' },
     ],
@@ -120,6 +122,7 @@ export default {
     capture: 'Screenshot', close: 'Close', prev: 'Previous', next: 'Next', noCapture: 'Screenshot coming soon',
   },
   about: {
+    photoAlt: 'Portrait of Miriam ANIBABA',
     eyebrow: 'About',
     title: 'From web development to artificial intelligence',
     intro: [
@@ -140,7 +143,7 @@ export default {
     seeProjects: 'See the projects',
     stackTitle: 'Tools and technologies',
     languages: 'Languages: French, English',
-    availability: 'Available for freelance work, remotely, for businesses in Benin and internationally.',
+    availability: 'Available for freelance work: on-site for businesses in Benin, and remotely for clients worldwide.',
   },
   contact: {
     eyebrow: 'Contact & quote',

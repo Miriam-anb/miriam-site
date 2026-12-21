@@ -14,9 +14,11 @@ export default {
     book: 'Réserver une consultation', contactMe: 'Me contacter', downloadCv: 'Télécharger mon CV', learnMore: 'En savoir plus',
     problem: 'Problème', solution: 'Solution', features: 'Fonctionnalités', benefits: 'Bénéfices', result: 'Résultat attendu', aiSolution: 'Solution IA',
     stack: 'Technologies', demo: 'Voir la démo', askDemo: 'Demander une démonstration', clientProject: 'Projet client', role: 'Mon rôle', all: 'Tous',
-    toComplete: 'À compléter',
+    toComplete: 'À compléter', outcome: 'Résultat', details: 'Voir le détail du projet',
   },
   home: {
+    workEyebrow: 'Collaboration', processEyebrow: 'Méthode',
+    testimonialsEyebrow: 'Témoignages', testimonialsTitle: 'Ce qu’en disent mes clients',
     available: 'Disponible pour de nouveaux projets',
     eyebrow: 'Développeuse d’agents IA & Automatisation · Cotonou, Bénin',
     title1: 'Transformez vos processus métier grâce à',
@@ -38,7 +40,7 @@ export default {
     workLead: 'Que vous ayez une idée précise, un projet déjà lancé ou des clients à accompagner, il existe une façon simple de collaborer.',
     ways: [
       { id: 'projet', title: 'Projet sur mesure', text: 'Vous avez une idée ou un besoin : je conçois la solution et je la livre clé en main — agent IA, automatisation ou plateforme web.', cta: 'Parler de mon projet' },
-      { id: 'mission', title: 'Mission freelance', text: 'Je rejoins votre projet en cours pour une durée définie, à distance, et je m’intègre à votre équipe et à vos outils.', cta: 'Proposer une mission' },
+      { id: 'mission', title: 'Mission freelance', text: 'Je rejoins votre projet en cours pour une durée définie, sur site au Bénin ou à distance, et je m’intègre à votre équipe et à vos outils.', cta: 'Proposer une mission' },
       { id: 'agence', title: 'Collaboration avec les agences', text: 'Je prends en charge la partie IA, automatisation ou développement pour les clients de votre agence.', cta: 'Collaborer' },
       { id: 'suivi', title: 'Suivi et évolution', text: 'Maintenance, corrections et nouvelles fonctionnalités après la livraison, pour que votre solution reste fiable.', cta: 'Demander un suivi' },
     ],
@@ -120,6 +122,7 @@ export default {
     noCapture: 'Capture à venir', capture: 'Capture', close: 'Fermer', prev: 'Précédente', next: 'Suivante',
   },
   about: {
+    photoAlt: 'Portrait de Miriam ANIBABA',
     eyebrow: 'À propos',
     title: 'Du développement web à l’intelligence artificielle',
     intro: [
@@ -140,7 +143,7 @@ export default {
     seeProjects: 'Voir les réalisations',
     stackTitle: 'Outils et technologies',
     languages: 'Langues : français, anglais',
-    availability: 'Disponible en freelance, à distance, pour des entreprises au Bénin et à l’international.',
+    availability: 'Disponible en freelance : en présentiel pour les entreprises au Bénin, et à distance pour l’international.',
   },
   contact: {
     eyebrow: 'Contact et devis',

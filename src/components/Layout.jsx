@@ -115,8 +115,13 @@ function Footer() {
 }
 
 export default function Layout() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const { pathname, hash } = useLocation();
+  // Haut de page à chaque changement de page, ou défilement vers l'ancre (#projet) si elle existe
+  useEffect(() => {
+    const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return (
     <div className="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-navy-950">Aller au contenu</a>

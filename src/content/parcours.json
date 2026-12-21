@@ -1,5 +1,37 @@
 [
   {
+    "id": "p7",
+    "link": false,
+    "education": false,
+    "stack": "n8n, Airtable, OpenAI",
+    "fr": {
+      "period": "Novembre – décembre 2026",
+      "role": "Développeuse agents IA & automatisation",
+      "place": "Mission freelance · Agence e-commerce multi-pays",
+      "items": [
+        "Conception et développement d’une application web de gestion de stock multi-pays : arrivages, envois et stock par entrepôt.",
+        "Automatisation des sorties de stock et des alertes envoyées à l’équipe (n8n, Airtable).",
+        "Création d’un agent IA qui analyse les ventes et envoie des rapports (n8n, OpenAI).",
+        "Développement d’une application pour consulter les rapports et interroger l’agent.",
+        "Correction de bugs dans le CRM et contrôle des chiffres avec la comptabilité."
+      ],
+      "groups": []
+    },
+    "en": {
+      "period": "November – December 2026",
+      "role": "AI Agents & Automation Developer",
+      "place": "Freelance assignment · Multi-country e-commerce agency",
+      "items": [
+        "Designed and built a multi-country stock management web app: incoming shipments, dispatches and stock per warehouse.",
+        "Automated stock withdrawals and team alerts (n8n, Airtable).",
+        "Built an AI agent that analyses sales and sends reports (n8n, OpenAI).",
+        "Developed an app to read the reports and query the agent.",
+        "Fixed bugs in the CRM and reconciled figures with the accounting team."
+      ],
+      "groups": []
+    }
+  },
+  {
     "id": "p1",
     "link": true,
     "education": false,
@@ -7,7 +39,7 @@
     "fr": {
       "period": "Mai – octobre 2026",
       "role": "Développeuse full-stack — IA & automatisation des processus",
-      "place": "Mission freelance",
+      "place": "Mission freelance · Client au Québec (Canada) · À distance",
       "items": [],
       "groups": [
         {
@@ -33,7 +65,7 @@
     "en": {
       "period": "May – October 2026",
       "role": "Full-stack Developer — AI & Process Automation",
-      "place": "Freelance assignment",
+      "place": "Freelance assignment · Client in Quebec (Canada) · Remote",
       "items": [],
       "groups": [
         {
@@ -65,7 +97,7 @@
     "fr": {
       "period": "Décembre 2025 – avril 2026",
       "role": "Développeuse de sites web",
-      "place": "Mission freelance",
+      "place": "Mission freelance · À distance",
       "items": [
         "Tests fonctionnels et vérification des parcours utilisateurs sur des applications web et mobiles.",
         "Identification, documentation et suivi des anomalies jusqu’à leur correction.",
@@ -76,7 +108,7 @@
     "en": {
       "period": "December 2025 – April 2026",
       "role": "Website Developer",
-      "place": "Freelance assignment",
+      "place": "Freelance assignment · Remote",
       "items": [
         "Functional testing and user-journey checks on web and mobile applications.",
         "Identified, documented and followed up bugs until they were fixed.",
@@ -93,7 +125,7 @@
     "fr": {
       "period": "Juillet – novembre 2025",
       "role": "Développeuse web, IA & marketing digital",
-      "place": "",
+      "place": "Missions indépendantes",
       "items": [
         "Conception et développement de sites web pour une ONG.",
         "Gestion des réseaux sociaux d’un client : création et planification des contenus, animation de la communauté et suivi des résultats.",
@@ -104,7 +136,7 @@
     "en": {
       "period": "July – November 2025",
       "role": "Web Developer, AI & Digital Marketing",
-      "place": "",
+      "place": "Independent assignments",
       "items": [
         "Designed and built websites for an NGO.",
         "Managed a client’s social media: content creation and scheduling, community management and performance tracking.",

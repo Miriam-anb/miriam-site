@@ -138,7 +138,7 @@ function Images({ project, setProject, pending, setPending }) {
 
 /* ---------- Éditeur de réalisation ---------- */
 const emptyProject = () => ({ slug: '', category: 'ai', image: '', gallery: [], visual: 'grid', demo: '', client: false, stack: [],
-  fr: { name: '', description: '', problem: '', role: '', features: [] }, en: { name: '', description: '', problem: '', role: '', features: [] } });
+  fr: { name: '', description: '', problem: '', role: '', result: '', features: [] }, en: { name: '', description: '', problem: '', role: '', result: '', features: [] } });
 
 function ProjectEditor({ initial, onCancel, onDone, pending, setPending }) {
   const [p, setP] = useState(() => JSON.parse(JSON.stringify(initial)));
@@ -146,7 +146,7 @@ function ProjectEditor({ initial, onCancel, onDone, pending, setPending }) {
   const valid = p.fr.name.trim() && p.en.name.trim();
   const done = () => {
     const out = { ...p, slug: p.slug || slugify(p.fr.name) };
-    ['fr', 'en'].forEach((l) => { if (!out[l].role) delete out[l].role; });
+    ['fr', 'en'].forEach((l) => { ['role', 'result'].forEach((k) => { if (!out[l][k]?.trim()) delete out[l][k]; }); });
     if (!out.client) delete out.client;
     onDone(out);
   };
@@ -172,6 +172,7 @@ function ProjectEditor({ initial, onCancel, onDone, pending, setPending }) {
             <Area label="Description" rows={3} value={p[l].description} onChange={(v) => setL(l, 'description', v)} />
             <Area label="Problème résolu" rows={2} value={p[l].problem} onChange={(v) => setL(l, 'problem', v)} />
             <Area label="Mon rôle" hint="(facultatif)" rows={2} value={p[l].role} onChange={(v) => setL(l, 'role', v)} />
+            <Area label="Résultat obtenu" hint="(facultatif — idéalement chiffré : temps gagné, volume traité…)" rows={2} value={p[l].result || ''} onChange={(v) => setL(l, 'result', v)} />
             <LinesArea label="Fonctionnalités" hint="(une par ligne)" rows={6} value={p[l].features} onChange={(v) => setL(l, 'features', v)} />
           </LangCol>
         ))}

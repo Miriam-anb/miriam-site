@@ -46,10 +46,24 @@ export default function About() {
               <Button href={site.cv} download variant="outlineDark"><Download size={16} aria-hidden="true" />{t.common.downloadCv}</Button>
             </div>
           </Reveal>
-          <Reveal delay={120} className="rounded-[24px] bg-mist p-7 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-navy-600">{a.stackTitle}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {(outils[lang] || outils.fr).map((s) => <span key={s} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-navy-900">{s}</span>)}
+          <Reveal delay={120} className="space-y-6">
+            {site.photo && (
+              <figure className="relative overflow-hidden rounded-[24px] bg-navy-950">
+                <img src={site.photo} alt={a.photoAlt} className="aspect-[4/5] w-full object-cover object-top sm:aspect-[4/3] lg:aspect-[4/5]" />
+                <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-navy-950/75 px-4 py-3 backdrop-blur-md">
+                  <span className="leading-tight">
+                    <span className="block text-sm font-bold text-white">{site.name}</span>
+                    <span className="block text-xs text-white/60">{t.home.eyebrow.split('·')[0].trim()}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent"><MapPin size={13} aria-hidden="true" />{site.city}</span>
+                </figcaption>
+              </figure>
+            )}
+            <div className="rounded-[24px] bg-mist p-7 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[.16em] text-navy-600">{a.stackTitle}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {(outils[lang] || outils.fr).map((s) => <span key={s} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-navy-900">{s}</span>)}
+              </div>
             </div>
           </Reveal>
         </Container>
