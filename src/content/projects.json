@@ -1,5 +1,159 @@
 [
   {
+    "slug": "gestion-stock",
+    "category": "ai",
+    "image": "/projects/gestion-stock.jpg",
+    "gallery": [
+      "/projects/gestion-stock-2.jpg",
+      "/projects/gestion-stock-3.jpg"
+    ],
+    "visual": "catalog",
+    "demo": "",
+    "client": true,
+    "stack": [
+      "n8n",
+      "Airtable",
+      "JavaScript",
+      "Node.js (tests)",
+      "Discord"
+    ],
+    "fr": {
+      "name": "Gestion de stock multi-pays",
+      "description": "Application web qui suit le stock d’une agence e-commerce entre un hub au Bénin et ses entrepôts dans plusieurs pays d’Afrique, utilisée par l’assistante de l’agence et par les livreurs qui tiennent les entrepôts.",
+      "problem": "Le stock réparti entre plusieurs pays n’était pas suivi de façon fiable, et chaque entrepôt devait rendre compte de ses entrées et sorties.",
+      "result": "En service chez le client depuis décembre 2026 : 5 workflows, 14 tables, 10 écrans et 10 vidéos de formation.",
+      "features": [
+        "Stock compté par variante (ex. une montre noire), jamais par pack : les packs vendus sont découpés automatiquement",
+        "Chaque changement de stock est un mouvement (entrée ou sortie) : aucun chiffre modifié à la main",
+        "« Point du jour » : chaque livreur déclare ses entrées et sorties le soir",
+        "Arrivages, envois vers les pays, confirmation de réception et inventaire",
+        "Sorties de stock automatiques à partir des commandes livrées du CRM",
+        "Frais d’expédition par envoi, par pays et par mois, avec le coût moyen par unité envoyée",
+        "Rapport Discord chaque matin et alertes (rapports manquants, suivi logistique, erreurs)",
+        "Produits, packs, pays et entrepôts configurables sans toucher au code",
+        "10 écrans sur une seule adresse, sur ordinateur et téléphone"
+      ]
+    },
+    "en": {
+      "name": "Multi-country stock management",
+      "description": "A web app that tracks an e-commerce agency’s stock between a hub in Benin and its warehouses in several African countries, used by the agency’s assistant and by the couriers who run the warehouses.",
+      "problem": "Stock spread across several countries wasn’t tracked reliably, and each warehouse had to report its incoming and outgoing goods.",
+      "result": "Live at the client since December 2026: 5 workflows, 14 tables, 10 screens and 10 training videos.",
+      "features": [
+        "Stock counted per variant (e.g. a black watch), never per bundle: sold bundles are split automatically",
+        "Every stock change is a movement (in or out): no figure is ever edited by hand",
+        "“Daily check-in”: each courier reports their stock in and out every evening",
+        "Incoming shipments, transfers to countries, receipt confirmation and stocktaking",
+        "Automatic stock withdrawals from orders delivered in the CRM",
+        "Shipping costs per transfer, country and month, with the average cost per unit shipped",
+        "Morning Discord report and alerts (missing reports, logistics tracking, errors)",
+        "Products, bundles, countries and warehouses configurable without touching the code",
+        "10 screens on a single address, on desktop and mobile"
+      ]
+    }
+  },
+  {
+    "slug": "agent-analyse-ventes",
+    "category": "ai",
+    "image": "/projects/agent-ventes.jpg",
+    "gallery": [
+      "/projects/agent-ventes-2.jpg",
+      "/projects/agent-ventes-3.jpg"
+    ],
+    "visual": "ads",
+    "demo": "",
+    "client": true,
+    "stack": [
+      "n8n (AI Agent)",
+      "OpenAI",
+      "Airtable",
+      "Discord",
+      "JavaScript / Node.js",
+      "GitHub Actions"
+    ],
+    "fr": {
+      "name": "Agent IA d’analyse des ventes",
+      "description": "Agent IA qui lit le CRM d’une agence e-commerce sans jamais y écrire : il indique quels produits et quelles offres gagnent ou perdent de l’argent, dans quel pays et pourquoi, suit les closeuses et propose des décisions. Une application web permet de lire les rapports et de lui poser des questions.",
+      "problem": "Le manager n’avait pas de vue claire de la rentabilité par produit et par pays, ni du travail de chaque closeuse.",
+      "result": "En service chez le client depuis décembre 2026 : 4 workflows et 10 fichiers de tests automatiques qui passent.",
+      "features": [
+        "Rapport automatique tous les 3 jours et bilan chaque lundi, envoyés sur Discord",
+        "Verdict par produit et par pays : arrêter, réduire, maintenir ou pousser, avec la cause et l’action proposée",
+        "Alerte chaque matin si un produit rentable passe en perte",
+        "Suivi de chaque closeuse : confirmation, livraison, retards, points forts et à améliorer",
+        "Chat : le manager pose ses questions, l’agent répond avec des calculs exacts",
+        "Calculs faits par du code testé : l’IA ne cite que les chiffres rendus par les outils",
+        "Mémoire des rapports, décisions et alertes, avec le suivi des décisions appliquées ou non",
+        "Alerte si l’agent échoue et surveillance externe qui prévient si un rapport manque"
+      ]
+    },
+    "en": {
+      "name": "AI sales analysis agent",
+      "description": "An AI agent that reads an e-commerce agency’s CRM without ever writing to it: it shows which products and offers make or lose money, in which country and why, tracks the sales closers and proposes decisions. A web app lets the manager read the reports and ask it questions.",
+      "problem": "The manager had no clear view of profitability per product and country, or of each closer’s work.",
+      "result": "Live at the client since December 2026: 4 workflows and 10 passing automated test files.",
+      "features": [
+        "Automatic report every 3 days and a Monday review, sent to Discord",
+        "Verdict per product and country: stop, reduce, keep or push, with the cause and the suggested action",
+        "Morning alert when a profitable product starts losing money",
+        "Tracking of each closer: confirmation, delivery, delays, strengths and areas to improve",
+        "Chat: the manager asks questions, the agent answers with exact calculations",
+        "Calculations done by tested code: the AI only quotes figures returned by the tools",
+        "Memory of reports, decisions and alerts, with tracking of which decisions were applied",
+        "Alert if the agent fails, plus external monitoring that warns when a report is missing"
+      ]
+    }
+  },
+  {
+    "slug": "crm-ecommerce",
+    "category": "ai",
+    "image": "",
+    "gallery": [],
+    "visual": "grid",
+    "demo": "",
+    "client": true,
+    "stack": [
+      "Airtable",
+      "n8n",
+      "JavaScript / Node.js",
+      "Discord"
+    ],
+    "fr": {
+      "name": "CRM e-commerce — audit et corrections",
+      "description": "CRM d’une agence e-commerce présente dans une douzaine de pays : une base Airtable pilotée par des workflows n8n (import des commandes, retours des livreurs, coûts produits, comptabilité, tableaux de bord). Audit, corrections et fiabilisation de la comptabilité.",
+      "problem": "Des retours de livreurs étaient reliés à la mauvaise commande, et les chiffres de la comptabilité ne concordaient pas.",
+      "role": "Intervenue sur un CRM existant : audit, correction des workflows, réparation des données et des tableaux de bord.",
+      "result": "1 394 retours analysés, tous reliés à la bonne commande ; 158 erreurs signalées au lieu d’être mal reliées ; 978 écritures réparées.",
+      "features": [
+        "Retours reliés à la commande portant exactement leur code ; code introuvable, vide ou en double signalé « à vérifier » avec le motif",
+        "Reversements et expéditions rattachés au bon rapport",
+        "Réparation des erreurs passées, testée en lecture seule avant exécution",
+        "Attribution des coûts produits corrigée, avec une alerte pour les ventes sans coût",
+        "Noms de pays unifiés : 37 lignes de comptabilité en double fusionnées, 42 commandes en double annulées",
+        "Comptabilité recalculée toutes les 3 h : les 3 pages du tableau de bord donnent les mêmes chiffres",
+        "Tableau de bord : alertes cliquables avec la marche à suivre",
+        "Contrôle des chiffres avec la comptabilité : écarts trouvés et corrigés"
+      ]
+    },
+    "en": {
+      "name": "E-commerce CRM — audit and fixes",
+      "description": "The CRM of an e-commerce agency operating in about a dozen countries: an Airtable base driven by n8n workflows (order import, courier returns, product costs, accounting, dashboards). Audit, fixes and reliable accounting.",
+      "problem": "Courier returns were linked to the wrong order, and the accounting figures didn’t add up.",
+      "role": "Worked on an existing CRM: audit, workflow fixes, data repair and dashboards.",
+      "result": "1,394 returns analysed, all linked to the right order; 158 errors flagged instead of mislinked; 978 records repaired.",
+      "features": [
+        "Returns linked to the order with exactly their code; missing, empty or duplicate codes flagged “to check” with the reason",
+        "Payouts and shipments attached to the right report",
+        "Repair of past errors, tested read-only before running",
+        "Product cost attribution fixed, with an alert for sales without a cost",
+        "Country names unified: 37 duplicate accounting lines merged, 42 duplicate orders cancelled",
+        "Accounting recalculated every 3 hours: the 3 dashboard pages show the same figures",
+        "Dashboard: clickable alerts with the steps to follow",
+        "Figures checked against the accounting: discrepancies found and fixed"
+      ]
+    }
+  },
+  {
     "slug": "agent-musique-youtube",
     "category": "ai",
     "image": "/projects/agent-musique.jpg",
