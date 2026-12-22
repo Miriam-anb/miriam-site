@@ -1,4 +1,8 @@
 // Coordonnées et liens — à modifier ici, ils sont utilisés partout sur le site.
+// La photo de profil se gère depuis l'espace admin (/espace-miriam, onglet « CV, photo & outils ») :
+// elle est enregistrée dans src/content/profil.json.
+import profil from '../content/profil.json';
+
 export const site = {
   name: 'Miriam ANIBABA',
   url: 'https://miriam-site-mocha.vercel.app', // à remplacer par l'adresse définitive du site
@@ -8,9 +12,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/miriam-anibaba-a3965132a/',
   cv: '/cv/Miriam-ANIBABA-CV.pdf',
   city: 'Cotonou, Bénin',
-  // Photo de profil : déposer l'image dans public/ (ex. public/miriam.jpg) puis mettre '/miriam.jpg'.
-  // Laisser vide pour ne pas afficher de photo.
-  photo: '',
+  photo: profil.photo || '', // vide = pas de photo affichée
 };
 
 export const whatsappLink = (text = '') =>

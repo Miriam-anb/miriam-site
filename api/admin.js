@@ -9,6 +9,10 @@ const BRANCH = process.env.GITHUB_BRANCH || 'main';
 const FILES = { projects: 'src/content/projects.json', parcours: 'src/content/parcours.json', outils: 'src/content/outils.json' };
 const CV_PATH = 'public/cv/Miriam-ANIBABA-CV.pdf';
 const MAX_CV_BYTES = 3 * 1024 * 1024;
+// Photo de profil : l'image va dans public/profil/, son adresse dans src/content/profil.json (lu par le site)
+const PROFIL_JSON = 'src/content/profil.json';
+const PHOTO_PATH = 'public/profil/miriam.jpg';
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 const TOKEN_HOURS = 8;
 
 const sign = (data) => crypto.createHmac('sha256', process.env.ADMIN_PASSWORD).update(data).digest('hex');
@@ -36,6 +40,8 @@ async function readFile(path) {
   const d = await gh(`/contents/${path}?ref=${BRANCH}`);
   return JSON.parse(Buffer.from(d.content, 'base64').toString('utf8'));
 }
+const readProfil = () => readFile(PROFIL_JSON).catch(() => ({ photo: '' }));
+const jsonB64 = (data) => Buffer.from(JSON.stringify(data, null, 2) + '\n', 'utf8').toString('base64');
 
 // Un seul commit pour le JSON et les nouvelles images : une seule mise en ligne
 async function commit(files, message) {
@@ -72,8 +78,8 @@ export default async function handler(req, res) {
     if (!validToken(req.headers['x-admin-token'])) return res.status(401).json({ error: 'Session expirée, reconnectez-vous.' });
 
     if (body.action === 'load') {
-      const [projects, parcours, outils] = await Promise.all([readFile(FILES.projects), readFile(FILES.parcours), readFile(FILES.outils)]);
-      return res.status(200).json({ projects, parcours, outils });
+      const [projects, parcours, outils, profil] = await Promise.all([readFile(FILES.projects), readFile(FILES.parcours), readFile(FILES.outils), readProfil()]);
+      return res.status(200).json({ projects, parcours, outils, profil });
     }
 
     if (body.action === 'save') {
@@ -101,6 +107,22 @@ export default async function handler(req, res) {
       if (size > MAX_CV_BYTES) return res.status(400).json({ error: 'Le PDF dépasse 3 Mo.' });
       const sha = await commit([{ path: CV_PATH, base64: b64 }], 'Mise à jour du CV depuis l\'espace admin');
       return res.status(200).json({ ok: true, sha });
+    }
+
+    if (body.action === 'photo') {
+      const b64 = String(body.base64 || '');
+      if (!b64.startsWith('/9j/')) return res.status(400).json({ error: 'La photo doit être une image JPEG.' });
+      if (Buffer.byteLength(b64, 'base64') > MAX_PHOTO_BYTES) return res.status(400).json({ error: 'La photo dépasse 2 Mo.' });
+      // ?v= change à chaque envoi : les navigateurs ne gardent pas l'ancienne photo en cache
+      const profil = { ...(await readProfil()), photo: `/${PHOTO_PATH.replace(/^public\//, '')}?v=${Date.now().toString(36)}` };
+      const sha = await commit([{ path: PHOTO_PATH, base64: b64 }, { path: PROFIL_JSON, base64: jsonB64(profil) }], 'Mise à jour de la photo depuis l\'espace admin');
+      return res.status(200).json({ ok: true, sha, profil });
+    }
+
+    if (body.action === 'photo-remove') {
+      const profil = { ...(await readProfil()), photo: '' };
+      const sha = await commit([{ path: PROFIL_JSON, base64: jsonB64(profil) }], 'Photo retirée depuis l\'espace admin');
+      return res.status(200).json({ ok: true, sha, profil });
     }
 
     return res.status(400).json({ error: 'Action inconnue' });

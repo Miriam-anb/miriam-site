@@ -21,11 +21,11 @@ const slugify = (s) => (s || 'projet').toLowerCase().normalize('NFD').replace(/[
 const lines = (arr) => (arr || []).join('\n');
 const toLines = (txt) => txt.split('\n').map((l) => l.trim()).filter(Boolean);
 
-// Réduit l'image dans le navigateur (JPEG, 1600 px max) avant l'envoi
-const compress = (file) => new Promise((resolve, reject) => {
+// Réduit l'image dans le navigateur (JPEG, 1600 px de large max ; maxSide limite aussi la hauteur) avant l'envoi
+const compress = (file, maxSide = 0) => new Promise((resolve, reject) => {
   const img = new Image();
   img.onload = () => {
-    const scale = Math.min(1, 1600 / img.width);
+    const scale = Math.min(1, 1600 / img.width, maxSide ? maxSide / Math.max(img.width, img.height) : 1);
     const c = document.createElement('canvas');
     c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
@@ -80,7 +80,7 @@ function Login({ onLogged }) {
       <form onSubmit={submit} className="w-full max-w-sm rounded-[24px] bg-white p-8">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-950 font-serif text-xl italic text-accent">ma</span>
         <h1 className="mt-5 text-2xl font-bold text-navy-950">Espace admin</h1>
-        <p className="mt-1 text-sm text-ink/60">Réalisations et parcours du site.</p>
+        <p className="mt-1 text-sm text-ink/60">Réalisations, parcours, CV et photo du site.</p>
         <label className="mt-6 block"><Label>Mot de passe</Label>
           <input type="password" autoComplete="current-password" className={field} value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
         </label>
@@ -259,8 +259,56 @@ function ItemList({ items, title, sub, onEdit, onMove, onDelete }) {
   );
 }
 
-/* ---------- CV & outils ---------- */
-function ProfileTab({ outils, setOutils, token, onAuthError }) {
+/* ---------- Photo de profil ---------- */
+function PhotoSection({ profil, setProfil, token, onAuthError }) {
+  const [preview, setPreview] = useState('');
+  const [status, setStatus] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const pick = async (f) => {
+    setStatus(null); setPreview('');
+    if (!f) return;
+    if (!f.type.startsWith('image/')) return setStatus({ type: 'error', text: 'Choisissez une image (JPG, PNG…).' });
+    try { setPreview(await compress(f, 1400)); } catch { setStatus({ type: 'error', text: 'Image illisible : essayez un JPG ou un PNG.' }); }
+  };
+  const send = async (action) => {
+    setBusy(true); setStatus(null);
+    try {
+      const r = await api(action === 'photo' ? { action, base64: preview.split(',')[1] } : { action }, token);
+      setProfil(r.profil); setPreview('');
+      setStatus({ type: 'ok', text: action === 'photo' ? 'Photo mise en ligne ! Elle apparaîtra sur la page À propos dans 1 à 2 minutes.' : 'Photo retirée du site (mise à jour dans 1 à 2 minutes).' });
+    } catch (e) { if (e.status === 401) onAuthError(); setStatus({ type: 'error', text: e.message }); }
+    finally { setBusy(false); }
+  };
+  const current = profil?.photo || '';
+  const shown = preview || current;
+  return (
+    <section className="rounded-[20px] border border-line bg-white p-5 sm:p-6">
+      <h2 className="text-lg font-bold text-navy-950">Photo de profil</h2>
+      <p className="text-sm text-ink/60">Affichée sur la page À propos. Idéal : portrait vertical, buste et visage, lumière naturelle, fond simple (2 Mo maximum après réduction).</p>
+      <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
+        <div className="w-40 shrink-0 overflow-hidden rounded-2xl border border-line bg-mist">
+          {shown
+            ? <img src={shown} alt="Aperçu de la photo de profil" className="aspect-[4/5] w-full object-cover object-top" />
+            : <div className="flex aspect-[4/5] items-center justify-center p-3 text-center text-xs text-ink/45">Aucune photo pour l’instant</div>}
+          {preview && <p className="bg-amber-50 px-2 py-1 text-center text-[11px] font-semibold text-amber-800">Aperçu, pas encore en ligne</p>}
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-navy-950 transition hover:border-navy-900/30">
+            <ImagePlus size={16} />{current ? 'Choisir une nouvelle photo' : 'Choisir une photo'}
+            <input type="file" accept="image/*" className="hidden" onChange={(e) => { pick(e.target.files[0]); e.target.value = ''; }} />
+          </label>
+          <Btn variant="accent" onClick={() => send('photo')} disabled={!preview || busy}>{busy ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}Mettre en ligne la photo</Btn>
+          {preview && <Btn variant="light" onClick={() => setPreview('')} disabled={busy}>Annuler</Btn>}
+          {current && !preview && <Btn variant="danger" onClick={() => window.confirm('Retirer la photo du site ?') && send('photo-remove')} disabled={busy}><Trash2 size={15} />Retirer la photo</Btn>}
+        </div>
+      </div>
+      {status && <p className={`mt-4 rounded-xl p-3 text-sm ${status.type === 'ok' ? 'bg-accent-soft text-navy-900' : 'bg-red-50 text-red-700'}`} role="status">{status.text}</p>}
+    </section>
+  );
+}
+
+/* ---------- CV, photo & outils ---------- */
+function ProfileTab({ outils, setOutils, profil, setProfil, token, onAuthError }) {
   const [file, setFile] = useState(null);
   const [cvStatus, setCvStatus] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -283,6 +331,8 @@ function ProfileTab({ outils, setOutils, token, onAuthError }) {
   };
   return (
     <div className="space-y-6">
+      <PhotoSection profil={profil} setProfil={setProfil} token={token} onAuthError={onAuthError} />
+
       <section className="rounded-[20px] border border-line bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -376,7 +426,7 @@ export default function Admin() {
 
   if (!token) return <Login onLogged={setTok} />;
 
-  const tabs = [['projects', 'Réalisations'], ['parcours', 'Parcours'], ['outils', 'CV & outils']];
+  const tabs = [['projects', 'Réalisations'], ['parcours', 'Parcours'], ['outils', 'CV, photo & outils']];
   return (
     <div className="min-h-screen bg-mist font-sans text-ink">
       <header className="sticky top-0 z-40 border-b border-white/10 bg-navy-950">
@@ -433,7 +483,7 @@ export default function Admin() {
 
             <div className="mt-6">
               {tab === 'outils'
-                ? <ProfileTab outils={data.outils} setOutils={setList} token={token} onAuthError={() => { setToken(''); setTok(''); }} />
+                ? <ProfileTab outils={data.outils} setOutils={setList} profil={data.profil} setProfil={(profil) => setData((d) => ({ ...d, profil }))} token={token} onAuthError={() => { setToken(''); setTok(''); }} />
                 : tab === 'projects'
                 ? <ItemList items={list} title={(p) => p.fr.name} sub={(p) => `${p.category === 'ai' ? 'IA & automatisation' : 'Développement web'}${p.client ? ' · Projet client' : ''} · ${[p.image, ...(p.gallery || [])].filter(Boolean).length} capture(s)`} onEdit={(i) => setEditing({ index: i })} onMove={move} onDelete={remove} />
                 : <ItemList items={list} title={(s) => s.fr.role} sub={(s) => `${s.fr.period}${s.fr.place ? ' · ' + s.fr.place : ''}`} onEdit={(i) => setEditing({ index: i })} onMove={move} onDelete={remove} />}
