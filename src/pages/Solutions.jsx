@@ -3,6 +3,7 @@ import { href, useI18n } from '../i18n/index.jsx';
 import { useSeo } from '../lib/seo.js';
 import { Button, Container, Reveal } from '../components/ui.jsx';
 import { CtaBand, PageHeader } from '../components/blocks.jsx';
+import { LightBackdrop } from '../components/Flow.jsx';
 
 const icons = [MessagesSquare, FileText, Users, BellRing, Megaphone, PhoneCall, FolderCog];
 
@@ -13,7 +14,8 @@ export default function Solutions() {
   return (
     <>
       <PageHeader eyebrow={s.eyebrow} title={s.title} lead={s.lead} />
-      <section className="py-20">
+      <section className="relative isolate overflow-hidden py-20">
+        <LightBackdrop />
         <Container className="grid gap-6 md:grid-cols-2">
           {s.items.map((it, i) => {
             const Icon = icons[i];

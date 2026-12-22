@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, Mes
 import { Link } from 'react-router-dom';
 import { href, useI18n } from '../i18n/index.jsx';
 import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead } from './ui.jsx';
-import { FlowBackdrop } from './Flow.jsx';
+import { FlowBackdrop, FlowRail, LightBackdrop } from './Flow.jsx';
 
 // En-tête sombre des pages intérieures
 export function PageHeader({ eyebrow, title, lead, children }) {
@@ -25,10 +25,12 @@ export function PageHeader({ eyebrow, title, lead, children }) {
 export function Process() {
   const { t } = useI18n();
   return (
-    <section className="bg-mist py-24">
+    <section className="relative isolate overflow-hidden bg-mist py-24">
+      <LightBackdrop flip />
       <Container>
         <SectionHead eyebrow={t.home.processEyebrow} title={t.home.processTitle} lead={t.home.processLead} />
-        <ol className="mt-14 grid gap-4 md:grid-cols-5">
+        <FlowRail gap="1rem" className="mt-12 hidden md:block" />
+        <ol className="mt-14 grid gap-4 md:mt-5 md:grid-cols-5">
           {t.process.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 80} className="relative rounded-2xl border border-line bg-white p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(10,23,48,.35)]">
               <span className="font-serif text-4xl italic text-navy-600/40">0{i + 1}</span>

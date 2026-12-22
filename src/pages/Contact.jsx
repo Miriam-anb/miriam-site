@@ -7,6 +7,7 @@ import { site, whatsappLink } from '../data/site.js';
 import { projects } from '../data/projects.js';
 import { Button, Container, Reveal } from '../components/ui.jsx';
 import { PageHeader } from '../components/blocks.jsx';
+import { LightBackdrop } from '../components/Flow.jsx';
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -88,7 +89,8 @@ export default function Contact() {
   return (
     <>
       <PageHeader eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
-      <section className="py-20">
+      <section className="relative isolate overflow-hidden py-20">
+        <LightBackdrop />
         <Container className="grid gap-10 lg:grid-cols-[1.35fr_.65fr]">
           <Reveal>
             {status === 'success' ? (

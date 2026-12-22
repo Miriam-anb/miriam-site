@@ -7,6 +7,7 @@ import { temoignages } from '../data/temoignages.js';
 import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead } from '../components/ui.jsx';
 import { CtaBand, Process, ProjectCard } from '../components/blocks.jsx';
 import HeroIllustration from '../components/HeroIllustration.jsx';
+import { FlowRail, LightBackdrop } from '../components/Flow.jsx';
 
 const pillarIcons = [Bot, Workflow, Megaphone, PlugZap, LayoutGrid];
 const wayIcons = { projet: Lightbulb, mission: Briefcase, agence: Handshake, suivi: Wrench };
@@ -60,10 +61,12 @@ export default function Home() {
       </section>
 
       {/* Ce que je fais */}
-      <section className="py-24">
+      <section className="relative isolate overflow-hidden py-24">
+        <LightBackdrop />
         <Container>
           <SectionHead eyebrow={t.nav.services} title={h.whatTitle} lead={h.whatLead} />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <FlowRail className="mt-12 hidden lg:block" />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-5 lg:grid-cols-5">
             {h.pillars.map((p, i) => {
               const Icon = pillarIcons[i];
               return (
@@ -82,7 +85,8 @@ export default function Home() {
       </section>
 
       {/* Réalisations */}
-      <section className="border-t border-line py-24">
+      <section className="relative isolate overflow-hidden border-t border-line py-24">
+        <LightBackdrop flip />
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead eyebrow={t.nav.projects} title={h.projectsTitle} lead={h.projectsLead} />
@@ -119,7 +123,8 @@ export default function Home() {
 
       {/* Témoignages (masqué tant que src/data/temoignages.js est vide) */}
       {temoignages.length > 0 && (
-        <section className="py-24">
+        <section className="relative isolate overflow-hidden py-24">
+          <LightBackdrop />
           <Container>
             <SectionHead eyebrow={h.testimonialsEyebrow} title={h.testimonialsTitle} />
             <div className={`mt-14 grid gap-6 ${temoignages.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl'} ${temoignages.length > 2 ? 'lg:grid-cols-3' : ''}`}>

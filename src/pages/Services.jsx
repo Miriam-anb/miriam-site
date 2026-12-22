@@ -3,6 +3,7 @@ import { href, useI18n } from '../i18n/index.jsx';
 import { useSeo } from '../lib/seo.js';
 import { Button, Container, Reveal } from '../components/ui.jsx';
 import { CtaBand, PageHeader, Process } from '../components/blocks.jsx';
+import { LightBackdrop } from '../components/Flow.jsx';
 
 const icons = { agents: Bot, process: Workflow, marketing: Megaphone, api: PlugZap, web: LayoutGrid };
 
@@ -19,7 +20,8 @@ export default function Services() {
           ))}
         </Reveal>
       </PageHeader>
-      <section className="py-20">
+      <section className="relative isolate overflow-hidden py-20">
+        <LightBackdrop />
         <Container className="space-y-8">
           {s.items.map((it, i) => {
             const Icon = icons[it.id];

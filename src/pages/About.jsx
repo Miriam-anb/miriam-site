@@ -7,6 +7,7 @@ import parcours from '../content/parcours.json';
 import outils from '../content/outils.json';
 import { Button, Container, Reveal, SectionHead } from '../components/ui.jsx';
 import { CtaBand, PageHeader } from '../components/blocks.jsx';
+import { LightBackdrop } from '../components/Flow.jsx';
 
 const icons = [Cpu, Workflow, Bot, PlugZap, Code2, Target];
 
@@ -32,7 +33,8 @@ export default function About() {
         </Reveal>
       </PageHeader>
 
-      <section className="py-20">
+      <section className="relative isolate overflow-hidden py-20">
+        <LightBackdrop />
         <Container className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <Reveal className="space-y-5 text-lg leading-relaxed text-ink/75">
             {a.intro.map((p) => <p key={p}>{rich(p)}</p>)}
@@ -69,7 +71,8 @@ export default function About() {
         </Container>
       </section>
 
-      <section className="border-t border-line py-20">
+      <section className="relative isolate overflow-hidden border-t border-line py-20">
+        <LightBackdrop flip />
         <Container>
           <SectionHead eyebrow={a.eyebrow} title={a.strengthsTitle} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -87,7 +90,8 @@ export default function About() {
         </Container>
       </section>
 
-      <section className="bg-mist py-20">
+      <section className="relative isolate overflow-hidden bg-mist py-20">
+        <LightBackdrop />
         <Container>
           <SectionHead title={a.pathTitle} />
           <ol className="relative ml-2 mt-12 border-l border-navy-900/15 pl-8">

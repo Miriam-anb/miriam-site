@@ -4,6 +4,7 @@ import { useSeo } from '../lib/seo.js';
 import { projects } from '../data/projects.js';
 import { Container } from '../components/ui.jsx';
 import { CtaBand, PageHeader, ProjectCard } from '../components/blocks.jsx';
+import { LightBackdrop } from '../components/Flow.jsx';
 
 export default function Projects() {
   const { lang, t } = useI18n();
@@ -15,7 +16,8 @@ export default function Projects() {
   return (
     <>
       <PageHeader eyebrow={p.eyebrow} title={p.title} lead={p.lead} />
-      <section className="py-20">
+      <section className="relative isolate overflow-hidden py-20">
+        <LightBackdrop />
         <Container>
           <div className="flex flex-wrap gap-2" role="group" aria-label={p.eyebrow}>
             {filters.map(([k, label]) => (
