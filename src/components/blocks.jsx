@@ -3,13 +3,15 @@ import { createPortal } from 'react-dom';
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Expand, MessageSquare, TrendingUp, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { href, useI18n } from '../i18n/index.jsx';
-import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead, Tilt } from './ui.jsx';
+import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead } from './ui.jsx';
+import { FlowBackdrop } from './Flow.jsx';
 
 // En-tête sombre des pages intérieures
 export function PageHeader({ eyebrow, title, lead, children }) {
   return (
     <section className="relative overflow-hidden bg-navy-950 pb-20 pt-16 sm:pb-24 sm:pt-20">
       <GridBackdrop />
+      <FlowBackdrop />
       <Container className="relative">
         <Reveal><Eyebrow light>{eyebrow}</Eyebrow></Reveal>
         <Reveal delay={80}><h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">{title}</h1></Reveal>
@@ -119,7 +121,6 @@ export function ProjectCard({ p, delay = 0, compact = false }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   return (
-    <Tilt max={compact ? 7 : 4} glare className="h-full rounded-[22px]">
     <Reveal delay={delay} as="article" id={compact ? undefined : p.slug} className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[22px] border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-32px_rgba(10,23,48,.45)]">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
         {images.length
@@ -184,6 +185,5 @@ export function ProjectCard({ p, delay = 0, compact = false }) {
         </>)}
       </div>
     </Reveal>
-    </Tilt>
   );
 }

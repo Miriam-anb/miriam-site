@@ -1,0 +1,69 @@
+import { useEffect, useState } from 'react';
+
+// Animations des schémas « workflow » : des points lumineux circulent le long des liens.
+// Rien ne bouge si l'utilisateur a demandé moins d'animations dans son système.
+export function useReducedMotion() {
+  const [reduce, setReduce] = useState(true);
+  useEffect(() => {
+    const m = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduce(m.matches);
+    const on = (e) => setReduce(e.matches);
+    m.addEventListener?.('change', on);
+    return () => m.removeEventListener?.('change', on);
+  }, []);
+  return reduce;
+}
+
+export const curve = (a, b) => {
+  const mx = (a.x + b.x) / 2;
+  return `M${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
+};
+
+// Un point qui parcourt le chemin d entre start et end (fractions du cycle), visible seulement pendant le trajet
+export function FlowDot({ d, start, end, cycle = 4, r = 3.5, className = 'fill-accent' }) {
+  const t = (x) => Math.min(1, Math.max(0, x)).toFixed(3);
+  const fade = Math.min(0.03, (end - start) / 4);
+  return (
+    <circle r={r} className={className} opacity="0">
+      <animateMotion dur={`${cycle}s`} repeatCount="indefinite" path={d} calcMode="linear"
+        keyPoints="0;0;1;1" keyTimes={`0;${t(start)};${t(end)};1`} />
+      <animate attributeName="opacity" dur={`${cycle}s`} repeatCount="indefinite"
+        values="0;0;1;1;0;0" keyTimes={`0;${t(start)};${t(start + fade)};${t(end - fade)};${t(end)};1`} />
+    </circle>
+  );
+}
+
+// Fond des en-têtes de pages : deux lueurs qui dérivent lentement et un petit réseau de blocs
+// reliés, parcouru par des points lumineux (rappel du schéma de l'accueil). Purement décoratif.
+const R = {
+  a: { x: 70, y: 96 }, b: { x: 70, y: 264 }, c: { x: 250, y: 180 },
+  d: { x: 430, y: 74 }, e: { x: 430, y: 180 }, f: { x: 430, y: 286 },
+  g: { x: 600, y: 128 }, h: { x: 600, y: 238 },
+};
+const LIENS = [['a', 'c', 0, 0.22], ['b', 'c', 0.04, 0.26], ['c', 'd', 0.3, 0.52], ['c', 'e', 0.33, 0.55], ['c', 'f', 0.36, 0.58],
+  ['d', 'g', 0.62, 0.84], ['e', 'g', 0.65, 0.87], ['e', 'h', 0.68, 0.9], ['f', 'h', 0.71, 0.93]];
+const BW = 64, BH = 30;
+
+export function FlowBackdrop() {
+  const reduce = useReducedMotion();
+  const liens = LIENS.map(([x, y, s, e]) => ({ d: curve({ x: R[x].x + BW / 2, y: R[x].y }, { x: R[y].x - BW / 2, y: R[y].y }), s, e }));
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <span className="absolute -top-32 right-[8%] h-80 w-80 rounded-full bg-accent/[.09] blur-3xl motion-safe:animate-drift" />
+      <span className="absolute -bottom-40 right-[38%] h-96 w-96 rounded-full blur-3xl motion-safe:animate-drift" style={{ background: 'rgba(76,110,245,.14)', animationDelay: '-8s' }} />
+      <svg viewBox="0 0 680 360" className="absolute -bottom-10 right-[-120px] w-[440px] opacity-35 md:bottom-auto md:right-[-40px] md:top-1/2 md:w-[min(680px,52vw)] md:-translate-y-1/2 md:opacity-100"
+        style={{ maskImage: 'linear-gradient(to right, transparent, #000 35%)', WebkitMaskImage: 'linear-gradient(to right, transparent, #000 35%)' }}>
+        <g fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="1.3">
+          {liens.map((l, i) => <path key={i} d={l.d} />)}
+        </g>
+        {!reduce && liens.map((l, i) => <FlowDot key={i} d={l.d} start={l.s} end={l.e} cycle={6} r={3} />)}
+        {Object.entries(R).map(([k, p]) => (
+          <g key={k} transform={`translate(${p.x - BW / 2} ${p.y - BH / 2})`}>
+            <rect width={BW} height={BH} rx="9" fill={k === 'c' ? 'rgba(200,240,75,.16)' : 'rgba(15,33,64,.9)'} stroke={k === 'c' ? 'rgba(200,240,75,.55)' : 'rgba(255,255,255,.14)'} />
+            <rect x="10" y={BH / 2 - 2.5} width={k === 'c' ? 26 : 34} height="5" rx="2.5" fill={k === 'c' ? 'rgba(200,240,75,.7)' : 'rgba(255,255,255,.18)'} />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}

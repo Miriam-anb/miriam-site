@@ -69,58 +69,6 @@ export function Reveal({ children, delay = 0, className = '', as: Tag = 'div', .
   );
 }
 
-// Inclinaison 3D qui suit la souris (souris uniquement ; désactivée si l'utilisateur préfère moins d'animations).
-// global : suit la souris dans toute la fenêtre (en-tête) ; sinon seulement au survol de l'élément (cartes).
-// rest : inclinaison au repos [rotateX, rotateY] en degrés. idle : léger mouvement automatique sur écran tactile.
-export function Tilt({ max = 8, rest = [0, 0], global = false, idle = false, glare = false, className = '', children }) {
-  const ref = useRef(null);
-  const [mode, setMode] = useState('static');
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) { if (idle) setMode('idle'); return; }
-    setMode('live');
-    let raf = 0;
-    const set = (rx, ry, gx = 50, gy = 50, on = 0) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty('--rx', `${rx.toFixed(2)}deg`); el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-        el.style.setProperty('--gx', `${gx}%`); el.style.setProperty('--gy', `${gy}%`); el.style.setProperty('--glare', on);
-      });
-    };
-    const clamp = (v) => Math.max(-0.5, Math.min(0.5, v));
-    const move = (e) => {
-      const r = el.getBoundingClientRect();
-      const px = global ? clamp((e.clientX - (r.left + r.width / 2)) / window.innerWidth) : (e.clientX - r.left) / r.width - 0.5;
-      const py = global ? clamp((e.clientY - (r.top + r.height / 2)) / window.innerHeight) : (e.clientY - r.top) / r.height - 0.5;
-      set(rest[0] - py * max, rest[1] + px * max, (px + 0.5) * 100, (py + 0.5) * 100, 1);
-    };
-    const reset = () => set(rest[0], rest[1]);
-    reset();
-    const target = global ? window : el;
-    target.addEventListener('pointermove', move, { passive: true });
-    (global ? document.documentElement : el).addEventListener('pointerleave', reset);
-    return () => {
-      cancelAnimationFrame(raf);
-      target.removeEventListener('pointermove', move);
-      (global ? document.documentElement : el).removeEventListener('pointerleave', reset);
-    };
-  }, [max, global, rest[0], rest[1], idle]);
-  const style = mode === 'idle'
-    ? undefined
-    : { transform: `perspective(1100px) rotateX(var(--rx, ${rest[0]}deg)) rotateY(var(--ry, ${rest[1]}deg))` };
-  return (
-    <div ref={ref} style={style}
-      className={`relative [transform-style:preserve-3d] ${mode === 'live' ? 'transition-transform duration-500 ease-out' : ''} ${mode === 'idle' ? 'animate-float3d' : ''} ${className}`}>
-      {children}
-      {glare && mode === 'live' && (
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] transition-opacity duration-300"
-          style={{ opacity: 'var(--glare, 0)', background: 'radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.35), transparent 55%)', mixBlendMode: 'soft-light' }} />
-      )}
-    </div>
-  );
-}
-
 export function SectionHead({ eyebrow, title, lead, light = false, center = false }) {
   return (
     <div className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>

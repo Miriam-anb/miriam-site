@@ -4,7 +4,7 @@ import { href, useI18n } from '../i18n/index.jsx';
 import { useSeo } from '../lib/seo.js';
 import { projects } from '../data/projects.js';
 import { temoignages } from '../data/temoignages.js';
-import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead, Tilt } from '../components/ui.jsx';
+import { Button, Container, Eyebrow, GridBackdrop, Reveal, SectionHead } from '../components/ui.jsx';
 import { CtaBand, Process, ProjectCard } from '../components/blocks.jsx';
 import HeroIllustration from '../components/HeroIllustration.jsx';
 
@@ -50,14 +50,11 @@ export default function Home() {
             </Reveal>
           </div>
           <Reveal delay={200} className="relative">
-            {/* Schéma en 3D : le panneau s'incline avec la souris, les blocs flottent devant les liens */}
-            <Tilt global idle max={14} rest={[6, -10]}>
-              <span aria-hidden="true" className="absolute inset-8 rounded-[28px] bg-accent/20 blur-3xl" style={{ transform: 'translateZ(-80px)' }} />
-              <div className="relative rounded-[28px] border border-white/10 bg-navy-900/70 p-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,.8)] [transform-style:preserve-3d] sm:p-6">
-                <div style={{ transform: 'translateZ(24px)' }}><HeroIllustration layer="links" /></div>
-                <div className="absolute inset-4 sm:inset-6" style={{ transform: 'translateZ(70px)' }}><HeroIllustration layer="nodes" /></div>
-              </div>
-            </Tilt>
+            {/* Schéma du workflow, à plat : des points lumineux montrent le trajet d'une demande */}
+            <span aria-hidden="true" className="absolute inset-8 rounded-[28px] bg-accent/15 blur-3xl" />
+            <div className="relative rounded-[28px] border border-white/10 bg-navy-900/70 p-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,.8)] sm:p-6">
+              <HeroIllustration />
+            </div>
           </Reveal>
         </Container>
       </section>

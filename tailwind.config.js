@@ -19,16 +19,13 @@ export default {
         rise: { '0%': { opacity: 0, transform: 'translateY(14px)' }, '100%': { opacity: 1, transform: 'none' } },
         dash: { to: { strokeDashoffset: '-40' } },
         pulse2: { '0%,100%': { opacity: 0.35 }, '50%': { opacity: 1 } },
-        float3d: {
-          '0%,100%': { transform: 'perspective(1100px) rotateX(7deg) rotateY(-9deg)' },
-          '50%': { transform: 'perspective(1100px) rotateX(2deg) rotateY(5deg)' },
-        },
+        drift: { '0%,100%': { transform: 'translate(0,0) scale(1)' }, '50%': { transform: 'translate(-40px,24px) scale(1.12)' } },
       },
       animation: {
         rise: 'rise .7s cubic-bezier(.2,.7,.2,1) both',
         dash: 'dash 2.4s linear infinite',
         pulse2: 'pulse2 2.8s ease-in-out infinite',
-        float3d: 'float3d 9s ease-in-out infinite',
+        drift: 'drift 16s ease-in-out infinite',
       },
     },
   },

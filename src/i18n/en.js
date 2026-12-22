@@ -14,7 +14,7 @@ export default {
     book: 'Book a consultation', contactMe: 'Contact me', downloadCv: 'Download my résumé', learnMore: 'Learn more',
     problem: 'Problem', solution: 'Solution', features: 'Features', benefits: 'Benefits', result: 'Expected result', aiSolution: 'AI solution',
     stack: 'Technologies', demo: 'See the demo', askDemo: 'Request a demo', clientProject: 'Client project', role: 'My role', all: 'All',
-    toComplete: 'To be completed', outcome: 'Result', details: 'See project details',
+    toComplete: 'To be completed', outcome: 'Result', details: 'See project details', whatsappChat: 'Chat on WhatsApp',
   },
   home: {
     workEyebrow: 'Collaboration', processEyebrow: 'Process',
